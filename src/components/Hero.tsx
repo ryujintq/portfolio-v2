@@ -75,8 +75,15 @@ export function Hero() {
             [ VIEW EXPERIENCE ]
           </a>
           <a
+            href="/resume.pdf"
+            download
+            className="font-mono text-xs tracking-widest px-8 py-3 border border-cyber-violet text-cyber-violet hover:bg-cyber-violet hover:text-cyber-bg transition-all duration-200 hover:shadow-violet-glow"
+          >
+            [ DOWNLOAD RESUME ]
+          </a>
+          <a
             href="#contact"
-            className="font-mono text-xs tracking-widest px-8 py-3 border border-cyber-muted text-cyber-muted hover:border-cyber-violet hover:text-cyber-violet transition-all duration-200"
+            className="font-mono text-xs tracking-widest px-8 py-3 border border-cyber-muted text-cyber-muted hover:border-cyber-cyan hover:text-cyber-cyan transition-all duration-200"
           >
             [ CONTACT ]
           </a>

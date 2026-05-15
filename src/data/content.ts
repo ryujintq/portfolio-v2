@@ -48,8 +48,8 @@ export const nav = [
 // ─── About ────────────────────────────────────────────────────
 
 export const about = {
-  bio: 'Results-driven Full Stack Developer and Automation Engineer with 5+ years of experience building scalable backend services and automation systems across fintech and product environments. Proven track record of delivering measurable, organisation-wide business impact through end-to-end workflow automation. Currently expanding expertise in AI and LLM-powered application development.',
-  highlights: ['5+ years', 'automation', 'AI and LLM-powered'],
+  bio: 'Full Stack Developer and Automation Engineer with 5+ years in fintech. At Ebury, built automation systems that eliminated 7,000+ hours of manual work annually and cut a 9-week legal release cycle down to 2 weeks — equivalent to £200k in savings per year. Specialise in TypeScript/Node.js backends, GCP infrastructure, and end-to-end workflow automation. Currently building with LLMs.',
+  highlights: ['7,000+ hours', 'TypeScript/Node.js', 'GCP'],
 }
 
 // ─── Experience ───────────────────────────────────────────────
@@ -63,7 +63,7 @@ export const experience: ExperienceItem[] = [
     bullets: [
       'Designed and deployed automation solutions saving 7,000+ hours of manual labour per year, equivalent to ~£200,000 in annual cost savings across multiple departments.',
       'Reduced time-to-release for legal Terms & Conditions updates from 9 weeks to 2 weeks through end-to-end workflow automation.',
-      'Built and maintained scalable backend services across GCP (Cloud Run, Pub/Sub, Firestore) and AWS (ECS, DynamoDB, SQS), with infrastructure managed via Terraform.',
+      'Built scalable backend services across GCP and AWS, choosing event-driven architecture (Pub/Sub, SQS) to decouple processing from ingestion and guarantee retry durability across 10+ integrated third-party systems. Infrastructure managed as code via Terraform.',
     ],
     stats: [
       { type: 'counter', value: 7000, suffix: '+', label: 'hrs saved / yr' },
@@ -100,14 +100,12 @@ export const experience: ExperienceItem[] = [
 // ─── Skills ───────────────────────────────────────────────────
 
 export const skills: SkillCategory[] = [
-  { category: 'Languages', items: ['TypeScript', 'JavaScript'], variant: 'primary' },
-  { category: 'Frameworks', items: ['Node.js', 'Express', 'React', 'Next.js', 'Deno', 'React Native'], variant: 'primary' },
-  { category: 'Cloud – AWS', items: ['ECS', 'DynamoDB', 'SQS', 'S3', 'Secrets Manager'], variant: 'primary' },
+  { category: 'Core', items: ['TypeScript', 'Node.js', 'JavaScript', 'Deno'], variant: 'primary' },
+  { category: 'Frontend', items: ['React', 'Next.js', 'React Native'], variant: 'primary' },
   { category: 'Cloud – GCP', items: ['Cloud Run', 'Pub/Sub', 'Cloud Scheduler', 'Firestore', 'Secret Manager', 'Cloud Storage'], variant: 'primary' },
-  { category: 'Infrastructure', items: ['Terraform'], variant: 'primary' },
-  { category: 'Databases', items: ['Firestore', 'DynamoDB', 'MongoDB'], variant: 'primary' },
-  { category: 'APIs', items: ['REST', 'GraphQL'], variant: 'primary' },
-  { category: 'Currently Learning', items: ['LLM Integration', 'AI Application Development'], variant: 'secondary' },
+  { category: 'Cloud – AWS', items: ['ECS', 'DynamoDB', 'SQS', 'S3', 'Secrets Manager'], variant: 'primary' },
+  { category: 'Tooling', items: ['Terraform', 'REST', 'GraphQL', 'MongoDB', 'Express'], variant: 'primary' },
+  { category: 'Currently Exploring', items: ['LLM Integration', 'AI Application Development'], variant: 'secondary' },
 ]
 
 // ─── Contact ──────────────────────────────────────────────────
