@@ -11,7 +11,7 @@ function toPath(category: string) {
 export function Skills() {
   return (
     <section id="skills" className="py-24 px-6">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <SectionHeader index="03" title="SKILLS" />
 
         <div className="terminal-window overflow-hidden">

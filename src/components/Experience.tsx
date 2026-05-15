@@ -8,7 +8,7 @@ import { SectionHeader } from './ui/SectionHeader'
 export function Experience() {
   return (
     <section id="experience" className="py-24 px-6">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <SectionHeader index="02" title="EXPERIENCE" />
 
         <div className="relative">
