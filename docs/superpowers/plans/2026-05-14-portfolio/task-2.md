@@ -7,7 +7,7 @@ All site copy and structured data lives here. Components import from this file â
 
 ---
 
-- [ ] **Step 1: Create `src/data/` directory and write `content.ts`**
+- [x] **Step 1: Create `src/data/` directory and write `content.ts`**
 
 Create `src/data/content.ts`:
 
@@ -145,7 +145,7 @@ export const contact: ContactItem[] = [
 ]
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit
