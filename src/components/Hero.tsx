@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { GlitchText } from './ui/GlitchText'
 import { personal } from '@/data/content'
@@ -25,6 +25,58 @@ function useTypewriter(text: string, speed = 60, delay = 1000) {
   }, [text, speed, delay])
 
   return displayed
+}
+
+const STREAM_CHARS = '0123456789ABCDEF!@#$%アイウエカキ01'
+
+function DataStream({ right = false }: { right?: boolean }) {
+  const [ready, setReady] = useState(false)
+  const columns = useMemo(() => {
+    return Array.from({ length: 2 }, (_, i) => ({
+      chars: Array.from({ length: 32 }, () =>
+        STREAM_CHARS[Math.floor(Math.random() * STREAM_CHARS.length)]
+      ),
+      speed: 16 + i * 6,
+      delay: -(i * 7),
+      opacity: 0.09 + i * 0.04,
+    }))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => { setReady(true) }, [])
+
+  if (!ready) return null
+
+  const side = right ? { right: '2rem' } : { left: '2rem' }
+
+  return (
+    <div
+      className="absolute top-0 bottom-0 hidden xl:flex gap-2 pointer-events-none overflow-hidden"
+      style={{
+        ...side,
+        maskImage: 'linear-gradient(to bottom, transparent 5%, black 25%, black 75%, transparent 95%)',
+        WebkitMaskImage: 'linear-gradient(to bottom, transparent 5%, black 25%, black 75%, transparent 95%)',
+      }}
+    >
+      {columns.map((col, colIdx) => (
+        <div key={colIdx} className="relative overflow-hidden" style={{ width: '11px' }}>
+          <div
+            className="absolute font-mono text-[9px] leading-[22px] text-cyber-cyan flex flex-col"
+            style={{
+              animation: `data-scroll ${col.speed}s linear infinite`,
+              animationDelay: `${col.delay}s`,
+              opacity: col.opacity,
+            }}
+          >
+            {/* doubled for seamless loop */}
+            {[...col.chars, ...col.chars].map((char, i) => (
+              <span key={i}>{char}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
 }
 
 export function Hero() {
@@ -56,6 +108,10 @@ export function Hero() {
           animation: 'float-b 22s ease-in-out infinite',
         }}
       />
+
+      {/* Data stream columns — xl+ only */}
+      <DataStream />
+      <DataStream right />
 
       {/* Corner decorations */}
       <div className="hidden md:block absolute top-12 left-8 w-24 h-24 border-l-2 border-t-2 border-cyber-cyan/30 pointer-events-none" />

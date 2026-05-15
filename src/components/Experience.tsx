@@ -53,16 +53,18 @@ export function Experience() {
                     {role.stats.map((stat) => (
                       <div
                         key={stat.label}
-                        className="p-4 text-center border border-cyber-cyan/15 bg-cyber-cyan/5"
+                        className="relative pt-5 pb-4 px-3 text-center border border-cyber-cyan/15 bg-cyber-cyan/5 overflow-hidden"
                       >
-                        <div className="font-orbitron text-cyber-amber text-xl font-black mb-1">
+                        {/* Amber top accent bar */}
+                        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyber-amber/60 via-cyber-amber to-cyber-amber/60" />
+                        <div className="font-orbitron text-cyber-amber text-2xl md:text-3xl font-black mb-2 leading-none">
                           {stat.type === 'counter' ? (
-                            <AnimatedCounter to={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
+                            <AnimatedCounter to={stat.value} prefix={stat.prefix} suffix={stat.suffix} duration={2.5} />
                           ) : (
                             stat.display
                           )}
                         </div>
-                        <div className="font-mono text-cyber-muted text-xs leading-tight">{stat.label}</div>
+                        <div className="font-mono text-cyber-muted/80 text-[10px] leading-tight uppercase tracking-widest">{stat.label}</div>
                       </div>
                     ))}
                   </div>

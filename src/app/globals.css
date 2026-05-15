@@ -187,3 +187,32 @@ body::after {
   animation: glitch-violet 5s infinite;
   animation-delay: 0.05s;
 }
+
+/* ─── Data stream columns ───────────────────────────────────── */
+
+@keyframes data-scroll {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* ─── Stat cell flash on counter complete ───────────────────── */
+
+@keyframes stat-flash {
+  0%, 100% { background-color: rgba(0, 212, 255, 0.05); }
+  50%       { background-color: rgba(255, 149, 0, 0.12); }
+}
+
+.stat-flash {
+  animation: stat-flash 0.6s ease-in-out;
+}
+
+/* ─── Available badge pulse ─────────────────────────────────── */
+
+@keyframes status-glow {
+  0%, 100% { box-shadow: 0 0 4px #34d399; }
+  50%       { box-shadow: 0 0 10px #34d399, 0 0 20px rgba(52, 211, 153, 0.4); }
+}
+
+.status-dot {
+  animation: status-glow 2s ease-in-out infinite;
+}
