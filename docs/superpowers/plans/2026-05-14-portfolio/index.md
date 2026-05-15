@@ -40,11 +40,11 @@ src/
 - [x] [Task 5: AnimatedCounter UI Primitive](task-5.md)
 - [x] [Task 6: Nav Component](task-6.md)
 - [x] [Task 7: Hero Section](task-7.md)
-- [ ] [Task 8: About Section](task-8.md)
-- [ ] [Task 9: Experience Section](task-9.md)
-- [ ] [Task 10: Skills Section](task-10.md)
-- [ ] [Task 11: Contact Section](task-11.md)
-- [ ] [Task 12: Page Assembly](task-12.md)
+- [x] [Task 8: About Section](task-8.md)
+- [x] [Task 9: Experience Section](task-9.md)
+- [x] [Task 10: Skills Section](task-10.md)
+- [x] [Task 11: Contact Section](task-11.md)
+- [x] [Task 12: Page Assembly](task-12.md)
 - [ ] [Task 13: Deployment](task-13.md)
 
 ---

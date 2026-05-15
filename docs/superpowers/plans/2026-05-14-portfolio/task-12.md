@@ -7,7 +7,7 @@ Replace the generated page with the final composition of all section components.
 
 ---
 
-- [ ] **Step 1: Replace `src/app/page.tsx`**
+- [x] **Step 1: Replace `src/app/page.tsx`**
 
 ```tsx
 import { Nav } from '@/components/Nav'
@@ -36,7 +36,7 @@ export default function Page() {
 }
 ```
 
-- [ ] **Step 2: Run a full build**
+- [x] **Step 2: Run a full build**
 
 ```
 npm run build
@@ -44,7 +44,7 @@ npm run build
 
 Expected: build completes with no errors. Note any warnings and resolve them.
 
-- [ ] **Step 3: Run the dev server and do a full visual pass**
+- [x] **Step 3: Run the dev server and do a full visual pass**
 
 ```
 npm run dev
