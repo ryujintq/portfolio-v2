@@ -2,7 +2,23 @@
   "permissions": {
     "allow": [
       "Skill(brainstorming)",
-      "Skill(writing-plans)"
+      "Skill(writing-plans)",
+      "Skill(requesting-code-review)",
+      "Bash(npx tsc *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Skill(verification-before-completion)",
+      "Bash(echo \"Exit: $?\")",
+      "Skill(requesting-security-review)",
+      "Skill(executing-plans)",
+      "Bash(git checkout *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "Skill(finishing-a-development-branch)",
+      "Bash(npm test *)",
+      "Bash(git pull *)",
+      "Bash(git merge *)"
     ]
   }
 }

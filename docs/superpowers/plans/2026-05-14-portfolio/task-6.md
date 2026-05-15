@@ -7,7 +7,7 @@ Fixed top navigation bar. Translucent dark background, cyan bottom border, smoot
 
 ---
 
-- [ ] **Step 1: Write `Nav.tsx`**
+- [x] **Step 1: Write `Nav.tsx`**
 
 ```tsx
 'use client'
@@ -43,7 +43,7 @@ export function Nav() {
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit

@@ -7,7 +7,7 @@ A reusable card wrapper that renders the corner-bracket border motif. No animati
 
 ---
 
-- [ ] **Step 1: Create the `src/components/ui/` directory and write `CyberpunkCard.tsx`**
+- [x] **Step 1: Create the `src/components/ui/` directory and write `CyberpunkCard.tsx`**
 
 ```tsx
 import { ReactNode } from 'react'
@@ -31,7 +31,7 @@ export function CyberpunkCard({ children, className = '' }: CyberpunkCardProps) 
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit

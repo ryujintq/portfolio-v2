@@ -7,7 +7,7 @@ Full-viewport section. Contains the glitch name, typewriter subtitle, tagline, t
 
 ---
 
-- [ ] **Step 1: Write `Hero.tsx`**
+- [x] **Step 1: Write `Hero.tsx`**
 
 ```tsx
 'use client'
@@ -102,7 +102,7 @@ export function Hero() {
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit
@@ -110,7 +110,7 @@ npx tsc --noEmit
 
 Expected: no errors.
 
-- [ ] **Step 3: Visually verify the Hero**
+- [x] **Step 3: Visually verify the Hero**
 
 Temporarily import and render `<Hero />` in `src/app/page.tsx`, run `npm run dev`, open `http://localhost:3000`. Confirm:
 - Name renders large with the glitch animation cycling every ~5 seconds

@@ -7,7 +7,7 @@
 
 ---
 
-- [ ] **Step 1: Scaffold the Next.js project**
+- [x] **Step 1: Scaffold the Next.js project**
 
 Run in `C:\Users\Ryujin\Work\portfolio-v2`:
 
@@ -19,7 +19,7 @@ When prompted interactively, accept all defaults. The `--no-git` flag skips git 
 
 Expected output: project files created including `src/app/`, `tailwind.config.ts`, `package.json`.
 
-- [ ] **Step 2: Install Framer Motion**
+- [x] **Step 2: Install Framer Motion**
 
 ```
 npm install framer-motion
@@ -27,7 +27,7 @@ npm install framer-motion
 
 Expected: `framer-motion` added to `node_modules` and `package.json`.
 
-- [ ] **Step 3: Replace `tailwind.config.ts`**
+- [x] **Step 3: Replace `tailwind.config.ts`**
 
 Replace the entire file with:
 
@@ -63,7 +63,7 @@ const config: Config = {
 export default config
 ```
 
-- [ ] **Step 4: Replace `src/app/globals.css`**
+- [x] **Step 4: Replace `src/app/globals.css`**
 
 Replace the entire file with:
 
@@ -172,7 +172,7 @@ body::after {
 }
 ```
 
-- [ ] **Step 5: Replace `src/app/layout.tsx`**
+- [x] **Step 5: Replace `src/app/layout.tsx`**
 
 Replace the entire file with:
 
@@ -206,7 +206,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-- [ ] **Step 6: Verify the build passes**
+- [x] **Step 6: Verify the build passes**
 
 ```
 npm run build
