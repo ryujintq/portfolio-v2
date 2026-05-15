@@ -83,7 +83,7 @@ export function Hero() {
           </a>
           <a
             href="#contact"
-            className="font-mono text-xs tracking-widest px-8 py-3 border border-cyber-muted text-cyber-muted hover:border-cyber-cyan hover:text-cyber-cyan transition-all duration-200"
+            className="font-mono text-xs tracking-widest px-8 py-3 border border-cyber-muted text-cyber-text hover:border-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg hover:shadow-cyan-glow transition-all duration-200"
           >
             [ CONTACT ]
           </a>

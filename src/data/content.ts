@@ -29,7 +29,7 @@ export type ContactItem = {
 
 export const personal = {
   name: 'Tariq Al Nabhani',
-  title: 'Full Stack Developer // Automation Engineer',
+  title: 'Backend Engineer // Automation & Cloud',
   tagline: 'Building systems that scale. Automating what others accept as manual.',
   email: 'tariqnabhani@gmail.com',
   linkedinUrl: 'https://linkedin.com/in/tariq-al-nabhani',
@@ -48,7 +48,7 @@ export const nav = [
 // ─── About ────────────────────────────────────────────────────
 
 export const about = {
-  bio: 'Full Stack Developer and Automation Engineer with 5+ years in fintech. At Ebury, built automation systems that eliminated 7,000+ hours of manual work annually and cut a 9-week legal release cycle down to 2 weeks — equivalent to £200k in savings per year. Specialise in TypeScript/Node.js backends, GCP infrastructure, and end-to-end workflow automation. Currently building with LLMs.',
+  bio: 'Full Stack Developer and Automation Engineer with 5+ years in fintech. Built automation systems that eliminated 7,000+ hours of manual work annually and cut a 9-week release cycle to 2 weeks — £200k+ in savings per year. Specialise in TypeScript/Node.js backends, GCP infrastructure, and end-to-end workflow automation. Currently building with LLMs.',
   highlights: ['7,000+ hours', 'TypeScript/Node.js', 'GCP'],
 }
 
@@ -64,6 +64,7 @@ export const experience: ExperienceItem[] = [
       'Designed and deployed automation solutions saving 7,000+ hours of manual labour per year, equivalent to ~£200,000 in annual cost savings across multiple departments.',
       'Reduced time-to-release for legal Terms & Conditions updates from 9 weeks to 2 weeks through end-to-end workflow automation.',
       'Built scalable backend services across GCP and AWS, choosing event-driven architecture (Pub/Sub, SQS) to decouple processing from ingestion and guarantee retry durability across 10+ integrated third-party systems. Infrastructure managed as code via Terraform.',
+      'Mentored new team joiners through onboarding, guiding them on internal systems, architecture patterns, and best practices — helping them become productive contributors faster.',
     ],
     stats: [
       { type: 'counter', value: 7000, suffix: '+', label: 'hrs saved / yr' },
@@ -77,9 +78,9 @@ export const experience: ExperienceItem[] = [
     period: 'Mar 2021 – Aug 2022',
     location: 'Remote',
     bullets: [
-      'Built an interactive colour showcase website for Jotun (global paint manufacturer) to support a brand event, delivering a polished, responsive experience to deadline.',
-      'Designed and developed responsive, high-performance websites for diverse clients, managing full project lifecycles from requirements through deployment.',
-      'Built secure, scalable solutions using the MERN stack and REST APIs, translating business needs into technical implementations.',
+      'Delivered an interactive colour showcase for Jotun (global paint manufacturer) to support a brand launch event — scoped, built, and deployed end-to-end within a fixed deadline.',
+      'Owned full project lifecycles for multiple clients, from requirements and architecture through to production deployment.',
+      'Built full-stack applications using Node.js, React, MongoDB, and REST APIs, working directly with clients to turn requirements into working software.',
     ],
     stats: [],
   },
@@ -89,7 +90,7 @@ export const experience: ExperienceItem[] = [
     period: 'Apr 2020 – Jan 2021',
     location: 'Dubai, UAE',
     bullets: [
-      'Key contributor in developing a cross-platform salon booking application for Android and iOS, from concept to App Store deployment.',
+      'Led development of a cross-platform salon booking app for Android and iOS from concept to App Store deployment, providing technical mentorship through code reviews and architectural decisions.',
       'Architected and implemented the backend using Node.js, GraphQL, and MongoDB, ensuring scalability and performance.',
       'Deployed serverless backend infrastructure on Google Cloud Platform to reduce operational overhead.',
     ],
