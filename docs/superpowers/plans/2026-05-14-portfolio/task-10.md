@@ -7,7 +7,7 @@ Tag-cloud grid grouped by category. Each tag is a pill with a cyan border (or vi
 
 ---
 
-- [ ] **Step 1: Write `Skills.tsx`**
+- [x] **Step 1: Write `Skills.tsx`**
 
 ```tsx
 'use client'
@@ -66,7 +66,7 @@ export function Skills() {
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit

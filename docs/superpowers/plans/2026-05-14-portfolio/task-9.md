@@ -7,7 +7,7 @@ Vertical timeline. Each role is a `CyberpunkCard` that animates in from alternat
 
 ---
 
-- [ ] **Step 1: Write `Experience.tsx`**
+- [x] **Step 1: Write `Experience.tsx`**
 
 ```tsx
 'use client'
@@ -107,7 +107,7 @@ export function Experience() {
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit

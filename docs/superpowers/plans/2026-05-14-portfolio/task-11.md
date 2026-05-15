@@ -7,7 +7,7 @@ Centred section with terminal-style contact links. Each link glows and translate
 
 ---
 
-- [ ] **Step 1: Write `Contact.tsx`**
+- [x] **Step 1: Write `Contact.tsx`**
 
 ```tsx
 'use client'
@@ -62,7 +62,7 @@ export function Contact() {
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit

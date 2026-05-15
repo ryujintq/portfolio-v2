@@ -7,7 +7,7 @@ Single-column centred section. Bio text from `content.ts` with specific phrases 
 
 ---
 
-- [ ] **Step 1: Write `About.tsx`**
+- [x] **Step 1: Write `About.tsx`**
 
 ```tsx
 'use client'
@@ -60,7 +60,7 @@ export function About() {
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit
