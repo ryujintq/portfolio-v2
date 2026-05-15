@@ -49,7 +49,8 @@ export const nav = [
 
 export const about = {
   bio: 'Full Stack Developer and Automation Engineer with 5+ years in fintech. Built automation systems that eliminated 7,000+ hours of manual work annually and cut a 9-week release cycle to 2 weeks — £200k+ in savings per year. Specialise in TypeScript/Node.js backends, GCP infrastructure, and end-to-end workflow automation. Currently building with LLMs.',
-  highlights: ['7,000+ hours', 'TypeScript/Node.js', 'GCP'],
+  highlights: ['TypeScript/Node.js', 'GCP', 'LLMs'],
+  amberHighlights: ['5+ years', '7,000+ hours', '£200k+'],
 }
 
 // ─── Experience ───────────────────────────────────────────────

@@ -4,9 +4,10 @@
 :root {
   --color-bg: #0a0e1a;
   --color-cyan: #00d4ff;
-  --color-violet: #9b59ff;
+  --color-violet: #b040ff;
+  --color-amber: #ff9500;
   --color-text: #e2e8f0;
-  --color-muted: #4a5568;
+  --color-muted: #8892a4;
 }
 
 html {
@@ -19,7 +20,19 @@ body {
   font-family: var(--font-jetbrains-mono), monospace;
 }
 
-/* Scanline overlay — fixed, full-page, pointer-events off */
+/* Grain texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Scanline overlay */
 body::after {
   content: '';
   position: fixed;
@@ -28,22 +41,99 @@ body::after {
     0deg,
     transparent,
     transparent 2px,
-    rgba(0, 212, 255, 0.025) 2px,
-    rgba(0, 212, 255, 0.025) 4px
+    rgba(0, 212, 255, 0.04) 2px,
+    rgba(0, 212, 255, 0.04) 4px
   );
   pointer-events: none;
   z-index: 9999;
 }
 
-/* Hex grid background used by Hero */
+/* ─── Hex grid ──────────────────────────────────────────────── */
+
 .hex-grid {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104'%3E%3Cpath d='M30 2L58 18V50L30 66L2 50V18L30 2Z' fill='none' stroke='%2300d4ff' stroke-width='0.5' opacity='0.12'/%3E%3Cpath d='M30 66L58 82V104H2V82L30 66Z' fill='none' stroke='%2300d4ff' stroke-width='0.5' opacity='0.12'/%3E%3C/svg%3E");
   background-size: 60px 104px;
 }
 
+.hex-grid-animated {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104'%3E%3Cpath d='M30 2L58 18V50L30 66L2 50V18L30 2Z' fill='none' stroke='%2300d4ff' stroke-width='0.5' opacity='0.18'/%3E%3Cpath d='M30 66L58 82V104H2V82L30 66Z' fill='none' stroke='%2300d4ff' stroke-width='0.5' opacity='0.18'/%3E%3C/svg%3E");
+  background-size: 60px 104px;
+  animation: hex-drift 35s linear infinite;
+}
+
+@keyframes hex-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 104px; }
+}
+
+/* ─── Floating glow orb animations ─────────────────────────── */
+
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0); }
+  33%      { transform: translate(22px, -18px); }
+  66%      { transform: translate(-12px, 14px); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0); }
+  33%      { transform: translate(-18px, 12px); }
+  66%      { transform: translate(16px, -22px); }
+}
+
+/* ─── Glass card ────────────────────────────────────────────── */
+
+.glass-card {
+  background: rgba(10, 14, 26, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  border-left: 2px solid rgba(0, 212, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 212, 255, 0.06);
+  transition: border-color 0.3s ease, border-left-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 212, 255, 0.22);
+  border-left-color: rgba(0, 212, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 212, 255, 0.08), inset 0 1px 0 rgba(0, 212, 255, 0.06);
+}
+
+/* ─── Terminal window ───────────────────────────────────────── */
+
+.terminal-window {
+  background: rgba(10, 14, 26, 0.75);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(0, 212, 255, 0.05);
+}
+
+.terminal-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  background: rgba(0, 212, 255, 0.03);
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── Diagonal-clip button ──────────────────────────────────── */
+
+.btn-clip {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  display: inline-block;
+  text-align: center;
+}
+
 /* ─── Glitch animation ──────────────────────────────────────── */
 
-/* Main text: occasional micro-jitter */
 @keyframes glitch-main {
   0%, 88%, 100% { transform: translate(0, 0); }
   90%  { transform: translate(-2px,  1px); }
@@ -53,7 +143,6 @@ body::after {
   98%  { transform: translate(-2px,  0  ); }
 }
 
-/* Cyan layer: clipped horizontal slices, offset left */
 @keyframes glitch-cyan {
   0%, 88%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
   90% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 0); }
@@ -63,7 +152,6 @@ body::after {
   98% { clip-path: inset(75% 0  5% 0); transform: translate(-1px, 0); }
 }
 
-/* Violet layer: clipped horizontal slices, offset right */
 @keyframes glitch-violet {
   0%, 88%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
   90% { clip-path: inset(50% 0 30% 0); transform: translate( 3px, 0); }
@@ -95,7 +183,7 @@ body::after {
   position: absolute;
   top: 0;
   left: 0;
-  color: #9b59ff;
+  color: #b040ff;
   animation: glitch-violet 5s infinite;
   animation-delay: 0.05s;
 }

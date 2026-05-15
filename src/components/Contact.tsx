@@ -6,44 +6,88 @@ import { contact } from '@/data/content'
 export function Contact() {
   return (
     <section id="contact" className="py-24 px-6">
-      <div className="max-w-2xl mx-auto text-center">
+      <div className="max-w-2xl mx-auto">
+        {/* Section label */}
         <motion.p
-          className="font-mono text-cyber-cyan text-sm tracking-widest mb-4"
+          className="font-mono text-cyber-amber text-xs tracking-[0.35em] mb-6"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
         >
-          // 04_CONTACT
+          // 04_
         </motion.p>
 
-        <motion.p
-          className="font-mono text-cyber-muted text-sm mb-14"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+        {/* CTA headline */}
+        <motion.div
+          className="mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
         >
-          &gt; Initialising connection...
-        </motion.p>
+          <h2 className="font-orbitron font-black leading-none tracking-wider">
+            <span className="block text-5xl md:text-6xl text-cyber-text">LET'S BUILD</span>
+            <span className="block text-5xl md:text-6xl text-cyber-cyan">SOMETHING</span>
+            <span className="text-cyber-amber text-5xl md:text-6xl">.</span>
+          </h2>
+          <div className="mt-5 flex items-center gap-3">
+            <div className="h-px w-16 bg-gradient-to-r from-cyber-cyan/60 to-transparent" />
+            <div className="w-1.5 h-1.5 rotate-45 bg-cyber-amber" />
+          </div>
+          <p className="font-mono text-cyber-muted text-sm mt-6 leading-relaxed max-w-sm">
+            Open to backend engineering roles and technical projects. Based in Malaga — available globally.
+          </p>
+        </motion.div>
 
-        <div className="space-y-5">
-          {contact.map((item, index) => (
-            <motion.a
-              key={item.label}
-              href={item.href}
-              target={item.href.startsWith('mailto') ? undefined : '_blank'}
-              rel={item.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-              className="block font-mono text-sm text-cyber-muted hover:text-cyber-cyan transition-colors duration-200"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 + 0.2 }}
-              whileHover={{ x: 8 }}
-            >
-              {item.display}
-            </motion.a>
-          ))}
-        </div>
+        {/* Terminal window */}
+        <motion.div
+          className="terminal-window"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
+          <div className="terminal-titlebar">
+            <div className="terminal-dot bg-[#ff5f56]" />
+            <div className="terminal-dot bg-[#ffbd2e]" />
+            <div className="terminal-dot bg-[#27c93f]" />
+            <span className="font-mono text-cyber-muted/40 text-xs ml-3 tracking-wider">~/tariq/contact.sh</span>
+          </div>
+
+          <div className="p-6 md:p-8">
+            <div className="font-mono text-cyber-muted/50 text-xs mb-2 tracking-wider">
+              $ ./contact.sh --init
+            </div>
+            <div className="font-mono text-cyber-amber/60 text-xs mb-8 tracking-wider">
+              &gt; Connection ready. Choose a channel:
+            </div>
+
+            <div className="space-y-4">
+              {contact.map((item, index) => (
+                <motion.a
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith('mailto') ? undefined : '_blank'}
+                  rel={item.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                  className="flex items-center gap-3 font-mono text-sm text-cyber-muted hover:text-cyber-cyan transition-colors duration-200 group"
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.12 + 0.3 }}
+                  whileHover={{ x: 8 }}
+                >
+                  <span className="text-cyber-amber/50 group-hover:text-cyber-amber transition-colors duration-200">›</span>
+                  <span>{item.display}</span>
+                </motion.a>
+              ))}
+            </div>
+
+            <div className="font-mono text-cyber-muted/40 text-xs mt-8 flex items-center gap-1.5">
+              <span>$</span>
+              <span className="inline-block w-2 h-[14px] bg-cyber-amber/60 animate-pulse ml-0.5" />
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

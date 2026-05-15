@@ -2,90 +2,82 @@
 
 import { motion } from 'framer-motion'
 import { experience } from '@/data/content'
-import { CyberpunkCard } from './ui/CyberpunkCard'
 import { AnimatedCounter } from './ui/AnimatedCounter'
+import { SectionHeader } from './ui/SectionHeader'
 
 export function Experience() {
   return (
     <section id="experience" className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
-        <motion.p
-          className="font-mono text-cyber-cyan text-sm tracking-widest mb-14"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          // 02_EXPERIENCE
-        </motion.p>
+        <SectionHeader index="02" title="EXPERIENCE" />
 
         <div className="relative">
-          {/* Vertical timeline line */}
-          <div className="absolute left-4 top-0 bottom-0 w-px bg-cyber-cyan/20" />
+          {/* Timeline line */}
+          <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-cyber-cyan/40 via-cyber-cyan/20 to-transparent" />
 
           {experience.map((role, index) => (
             <motion.div
               key={role.company}
               className="relative pl-14 mb-14 last:mb-0"
-              initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
+              transition={{ duration: 0.6, ease: 'easeOut', delay: index * 0.1 }}
             >
-              {/* Timeline dot */}
-              <div className="absolute left-[11px] top-7 w-3 h-3 rounded-full bg-cyber-cyan shadow-cyan-glow" />
+              {/* Timeline dot — amber pulse ring on current role */}
+              <div className="absolute left-[10px] top-7 w-4 h-4">
+                {index === 0 && (
+                  <span className="absolute inset-0 rounded-full border border-cyber-amber animate-ping opacity-40" />
+                )}
+                <div className="w-full h-full rounded-full border-2 border-cyber-cyan bg-cyber-bg shadow-cyan-glow" />
+              </div>
 
-              <CyberpunkCard>
-                {/* Card header */}
+              <div className="glass-card p-6">
+                {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-5">
                   <div>
-                    <h3 className="font-orbitron text-cyber-cyan text-lg font-bold tracking-wider">
+                    <h3 className="font-orbitron text-cyber-cyan text-xl font-bold tracking-wider">
                       {role.company}
                     </h3>
                     <p className="font-mono text-cyber-text text-sm mt-1">{role.role}</p>
                   </div>
-                  <div className="font-mono text-cyber-muted text-xs mt-2 md:mt-0 md:text-right">
-                    <p>{role.period}</p>
-                    <p>{role.location}</p>
+                  <div className="font-mono text-xs mt-2 md:mt-0 md:text-right">
+                    <p className="text-cyber-muted/80">{role.period}</p>
+                    <p className="text-cyber-muted/50">{role.location}</p>
                   </div>
                 </div>
 
-                {/* Stat callouts (Ebury only) */}
+                {/* Stats */}
                 {role.stats.length > 0 && (
                   <div className="grid grid-cols-3 gap-3 mb-6">
                     {role.stats.map((stat) => (
                       <div
                         key={stat.label}
-                        className="border border-cyber-cyan/20 bg-cyber-cyan/5 p-3 text-center"
+                        className="p-4 text-center border border-cyber-cyan/15 bg-cyber-cyan/5"
                       >
-                        <div className="font-orbitron text-cyber-cyan text-base font-bold">
+                        <div className="font-orbitron text-cyber-amber text-xl font-black mb-1">
                           {stat.type === 'counter' ? (
-                            <AnimatedCounter
-                              to={stat.value}
-                              prefix={stat.prefix}
-                              suffix={stat.suffix}
-                            />
+                            <AnimatedCounter to={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
                           ) : (
                             stat.display
                           )}
                         </div>
-                        <div className="font-mono text-cyber-muted text-xs mt-1 leading-tight">
-                          {stat.label}
-                        </div>
+                        <div className="font-mono text-cyber-muted text-xs leading-tight">{stat.label}</div>
                       </div>
                     ))}
                   </div>
                 )}
 
-                {/* Bullet points */}
-                <ul className="space-y-2">
+                {/* Bullets */}
+                <ul className="space-y-2.5">
                   {role.bullets.map((bullet) => (
-                    <li key={bullet} className="font-mono text-cyber-muted text-sm flex gap-2">
+                    <li key={bullet} className="font-mono text-cyber-muted text-sm flex gap-3">
                       <span className="text-cyber-cyan flex-shrink-0 mt-0.5">›</span>
-                      <span>{bullet}</span>
+                      <span className="leading-relaxed">{bullet}</span>
                     </li>
                   ))}
                 </ul>
-              </CyberpunkCard>
+              </div>
             </motion.div>
           ))}
         </div>

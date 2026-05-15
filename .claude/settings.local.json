@@ -18,7 +18,10 @@
       "Skill(finishing-a-development-branch)",
       "Bash(npm test *)",
       "Bash(git pull *)",
-      "Bash(git merge *)"
+      "Bash(git merge *)",
+      "Bash(git rm *)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Ryujin\\\\Work\\\\portfolio-v2\" -Force)",
+      "Bash(Select-Object Name, Mode)"
     ]
   }
 }
