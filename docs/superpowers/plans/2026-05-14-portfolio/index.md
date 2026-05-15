@@ -35,9 +35,9 @@ src/
 
 - [x] [Task 1: Project Scaffold & Configuration](task-1.md)
 - [x] [Task 2: Content Data](task-2.md)
-- [ ] [Task 3: CyberpunkCard UI Primitive](task-3.md)
-- [ ] [Task 4: GlitchText UI Primitive](task-4.md)
-- [ ] [Task 5: AnimatedCounter UI Primitive](task-5.md)
+- [x] [Task 3: CyberpunkCard UI Primitive](task-3.md)
+- [x] [Task 4: GlitchText UI Primitive](task-4.md)
+- [x] [Task 5: AnimatedCounter UI Primitive](task-5.md)
 - [ ] [Task 6: Nav Component](task-6.md)
 - [ ] [Task 7: Hero Section](task-7.md)
 - [ ] [Task 8: About Section](task-8.md)

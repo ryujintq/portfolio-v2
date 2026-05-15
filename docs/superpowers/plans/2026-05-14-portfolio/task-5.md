@@ -7,7 +7,7 @@ Counts up from `from` to `to` when the element first enters the viewport. Uses F
 
 ---
 
-- [ ] **Step 1: Write `AnimatedCounter.tsx`**
+- [x] **Step 1: Write `AnimatedCounter.tsx`**
 
 ```tsx
 'use client'
@@ -52,7 +52,7 @@ export function AnimatedCounter({
 }
 ```
 
-- [ ] **Step 2: Verify TypeScript compiles**
+- [x] **Step 2: Verify TypeScript compiles**
 
 ```
 npx tsc --noEmit
@@ -60,6 +60,6 @@ npx tsc --noEmit
 
 Expected: no errors.
 
-- [ ] **Step 3: Visually verify the counter**
+- [x] **Step 3: Visually verify the counter**
 
 Temporarily add `<AnimatedCounter to={7000} suffix="+" />` to the default `page.tsx`, run `npm run dev`, open `http://localhost:3000`, and confirm the number counts up from 0 to 7000 on load. Remove the temporary addition afterwards.
