@@ -23,7 +23,6 @@ export default function Page() {
         <p className="text-cyber-muted/60 text-xs">
           TARIQ AL NABHANI <span className="text-cyber-cyan/40 mx-1">//</span> {new Date().getFullYear()}
         </p>
-        <p className="text-cyber-muted/25 text-[10px] mt-1">tariqalnabhani.com</p>
       </footer>
       <ScrollToTop />
     </>

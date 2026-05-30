@@ -123,22 +123,22 @@ export function Hero() {
         {/* Name — cinematic scale with reveal animation */}
         <motion.div
           className="mb-6"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.7 }}
+          initial={{ opacity: 0, y: 24, filter: 'blur(16px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ delay: 0.6, type: 'spring', duration: 0.8, bounce: 0 }}
         >
           <GlitchText
             text={personal.name.toUpperCase()}
-            className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] text-cyber-text font-black tracking-wider leading-none"
+            className="font-orbitron text-5xl sm:text-7xl md:text-8xl lg:text-8xl text-cyber-text font-black tracking-wider leading-none"
           />
         </motion.div>
 
         {/* Separator */}
         <motion.div
           className="flex items-center gap-3 justify-center mb-7"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.0, duration: 0.5 }}
+          initial={{ opacity: 0, scaleX: 0.4 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ delay: 1.0, type: 'spring', duration: 0.5, bounce: 0 }}
         >
           <div className="h-px w-24 bg-gradient-to-r from-transparent to-cyber-cyan/60" />
           <div className="w-1.5 h-1.5 rotate-45 bg-cyber-amber" />
@@ -154,9 +154,9 @@ export function Hero() {
         {/* Tagline */}
         <motion.p
           className="font-mono text-cyber-muted text-sm md:text-base max-w-xl mx-auto mb-14 leading-relaxed"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 3, duration: 0.8 }}
+          initial={{ opacity: 0, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, filter: 'blur(0px)' }}
+          transition={{ delay: 3, type: 'spring', duration: 0.6, bounce: 0 }}
         >
           {personal.tagline}
         </motion.p>
@@ -164,26 +164,26 @@ export function Hero() {
         {/* CTA buttons */}
         <motion.div
           className="flex flex-col sm:flex-row gap-4 justify-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 3.5, duration: 0.6 }}
+          initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ delay: 3.5, type: 'spring', duration: 0.6, bounce: 0 }}
         >
           <a
             href="#experience"
-            className="btn-clip font-mono text-xs tracking-[0.15em] px-8 py-3 border border-cyber-cyan text-cyber-cyan font-bold hover:bg-cyber-cyan hover:text-cyber-bg hover:shadow-cyan-glow transition-all duration-200"
+            className="btn-clip font-mono text-xs tracking-[0.15em] px-8 py-3 border border-cyber-cyan text-cyber-cyan font-bold hover:bg-cyber-cyan hover:text-cyber-bg hover:shadow-cyan-glow focus-visible:outline-none focus-visible:bg-cyber-cyan focus-visible:text-cyber-bg focus-visible:shadow-cyan-glow transition-all duration-200"
           >
             VIEW EXPERIENCE
           </a>
           <a
             href="/resume.pdf"
             download
-            className="btn-clip font-mono text-xs tracking-[0.15em] px-8 py-3 border border-cyber-violet text-cyber-violet hover:bg-cyber-violet hover:text-cyber-bg hover:shadow-violet-glow transition-all duration-200"
+            className="btn-clip font-mono text-xs tracking-[0.15em] px-8 py-3 border border-cyber-violet text-cyber-violet hover:bg-cyber-violet hover:text-cyber-bg hover:shadow-violet-glow focus-visible:outline-none focus-visible:bg-cyber-violet focus-visible:text-cyber-bg focus-visible:shadow-violet-glow transition-all duration-200"
           >
             DOWNLOAD RESUME
           </a>
           <a
             href="#contact"
-            className="btn-clip font-mono text-xs tracking-[0.15em] px-8 py-3 border border-cyber-amber text-cyber-amber hover:bg-cyber-amber hover:text-cyber-bg hover:shadow-amber-glow transition-all duration-200"
+            className="btn-clip font-mono text-xs tracking-[0.15em] px-8 py-3 border border-cyber-amber text-cyber-amber hover:bg-cyber-amber hover:text-cyber-bg hover:shadow-amber-glow focus-visible:outline-none focus-visible:bg-cyber-amber focus-visible:text-cyber-bg focus-visible:shadow-amber-glow transition-all duration-200"
           >
             CONTACT
           </a>
@@ -193,9 +193,9 @@ export function Hero() {
       {/* Scroll indicator */}
       <motion.div
         className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-none"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 4.5, duration: 1 }}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 4.5, type: 'spring', duration: 0.8, bounce: 0 }}
       >
         <motion.div
           className="flex flex-col items-center gap-2"

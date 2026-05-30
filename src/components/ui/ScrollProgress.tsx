@@ -16,14 +16,14 @@ export function ScrollProgress() {
   }, [])
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[60] h-[3px]">
+    <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] overflow-hidden">
       <div
-        className="h-full"
+        className="h-full w-full origin-left"
         style={{
-          width: `${progress}%`,
+          transform: `scaleX(${progress / 100})`,
           background: 'linear-gradient(90deg, #00d4ff 0%, #b040ff 100%)',
           boxShadow: '0 0 8px #00d4ff',
-          transition: 'width 50ms linear',
+          transition: 'transform 50ms linear',
         }}
       />
     </div>

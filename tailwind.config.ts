@@ -8,7 +8,7 @@ const config: Config = {
         cyber: {
           bg: '#0a0e1a',
           cyan: '#00d4ff',
-          violet: '#b040ff',
+          violet: '#cc6fff',
           amber: '#ff9500',
           text: '#e2e8f0',
           muted: '#8892a4',
@@ -20,7 +20,7 @@ const config: Config = {
       },
       boxShadow: {
         'cyan-glow': '0 0 8px #00d4ff, 0 0 24px rgba(0, 212, 255, 0.35)',
-        'violet-glow': '0 0 8px #b040ff, 0 0 24px rgba(176, 64, 255, 0.35)',
+        'violet-glow': '0 0 8px #cc6fff, 0 0 24px rgba(204, 111, 255, 0.35)',
         'amber-glow': '0 0 8px #ff9500, 0 0 24px rgba(255, 149, 0, 0.35)',
       },
     },

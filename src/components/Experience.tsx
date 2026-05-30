@@ -19,10 +19,11 @@ export function Experience() {
             <motion.div
               key={role.company}
               className="relative pl-14 mb-14 last:mb-0"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: -20, filter: 'blur(8px)' }}
+              whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: 'easeOut', delay: index * 0.1 }}
+              transition={{ type: 'spring', duration: 0.6, bounce: 0, delay: index * 0.1 }}
+              whileHover={{ y: -3, transition: { type: 'spring', duration: 0.3, bounce: 0 } }}
             >
               {/* Timeline dot — amber pulse ring on current role */}
               <div className="absolute left-[10px] top-7 w-4 h-4">

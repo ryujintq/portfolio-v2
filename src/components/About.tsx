@@ -75,7 +75,7 @@ function SysProfile() {
         <div className="space-y-2.5">
           {PROFILE_ROWS.map(({ key, value }) => (
             <div key={key} className="font-mono text-xs flex gap-2">
-              <span className="text-cyber-cyan/45 flex-shrink-0 w-14">{key}:</span>
+              <span className="text-cyber-cyan/65 flex-shrink-0 w-14">{key}:</span>
               <span className="text-cyber-text/75 leading-tight">{value}</span>
             </div>
           ))}
@@ -85,7 +85,7 @@ function SysProfile() {
 
         {/* Live clock */}
         <div className="font-mono text-xs flex gap-2">
-          <span className="text-cyber-cyan/45 flex-shrink-0 w-14">LOCAL:</span>
+          <span className="text-cyber-cyan/65 flex-shrink-0 w-14">LOCAL:</span>
           <span className="text-cyber-amber font-bold tabular-nums">
             {localTime || '--:--:--'} CET
           </span>
@@ -94,7 +94,7 @@ function SysProfile() {
         {/* Cursor */}
         <div className="font-mono text-cyber-muted/40 text-xs flex items-center gap-1.5">
           <span>$</span>
-          <span className="inline-block w-2 h-[14px] bg-cyber-cyan/60 animate-pulse" />
+          <span className="inline-block w-2 h-[14px] bg-cyber-cyan/60 cursor-blink" />
         </div>
       </div>
     </div>
@@ -111,10 +111,10 @@ export function About() {
           {/* Bio terminal — 2/3 */}
           <motion.div
             className="md:col-span-2"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.6 }}
+            transition={{ delay: 0.1, type: 'spring', duration: 0.6, bounce: 0 }}
           >
             <div className="terminal-window h-full">
               <div className="terminal-titlebar">
@@ -132,7 +132,7 @@ export function About() {
                 </p>
                 <div className="font-mono text-cyber-muted/40 text-xs mt-7 flex items-center gap-1.5">
                   <span>$</span>
-                  <span className="inline-block w-2 h-[14px] bg-cyber-cyan/60 animate-pulse" />
+                  <span className="inline-block w-2 h-[14px] bg-cyber-cyan/60 cursor-blink" />
                 </div>
               </div>
             </div>
@@ -140,10 +140,10 @@ export function About() {
 
           {/* Sys profile — 1/3 */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true }}
-            transition={{ delay: 0.25, duration: 0.6 }}
+            transition={{ delay: 0.25, type: 'spring', duration: 0.6, bounce: 0 }}
           >
             <SysProfile />
           </motion.div>

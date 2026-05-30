@@ -13,10 +13,10 @@ export function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
           {/* Left — CTA headline */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.6 }}
+            transition={{ delay: 0.1, type: 'spring', duration: 0.6, bounce: 0 }}
           >
             <h2 className="font-orbitron font-black leading-none tracking-wider">
               <span className="block text-5xl md:text-6xl text-cyber-text">LET'S BUILD</span>
@@ -35,10 +35,10 @@ export function Contact() {
           {/* Right — terminal */}
           <motion.div
             className="terminal-window"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
+            transition={{ delay: 0.2, type: 'spring', duration: 0.6, bounce: 0 }}
           >
             <div className="terminal-titlebar">
               <div className="terminal-dot bg-[#ff5f56]" />
@@ -62,12 +62,12 @@ export function Contact() {
                     href={item.href}
                     target={item.href.startsWith('mailto') ? undefined : '_blank'}
                     rel={item.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                    className="flex items-center gap-3 font-mono text-sm text-cyber-muted hover:text-cyber-cyan transition-colors duration-200 group"
+                    className="flex items-center gap-3 font-mono text-sm text-cyber-muted hover:text-cyber-cyan focus-visible:outline-none focus-visible:text-cyber-cyan transition-colors duration-200 group"
                     initial={{ opacity: 0, x: -16 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.12 + 0.3 }}
-                    whileHover={{ x: 8 }}
+                    transition={{ delay: index * 0.12 + 0.3, type: 'spring', duration: 0.5, bounce: 0 }}
+                    whileHover={{ x: 8, transition: { type: 'spring', duration: 0.25, bounce: 0 } }}
                   >
                     <span className="text-cyber-amber/50 group-hover:text-cyber-amber transition-colors duration-200">›</span>
                     <span>{item.display}</span>
@@ -77,7 +77,7 @@ export function Contact() {
 
               <div className="font-mono text-cyber-muted/40 text-xs mt-8 flex items-center gap-1.5">
                 <span>$</span>
-                <span className="inline-block w-2 h-[14px] bg-cyber-amber/60 animate-pulse ml-0.5" />
+                <span className="inline-block w-2 h-[14px] bg-cyber-amber/60 cursor-blink ml-0.5" />
               </div>
             </div>
           </motion.div>
